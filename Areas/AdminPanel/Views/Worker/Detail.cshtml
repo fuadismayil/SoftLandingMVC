@@ -1,0 +1,38 @@
+﻿<main>
+    <header>
+        <div class="header-title">Resource Management</div>
+        <div class="header-user">Admin User</div>
+    </header>
+
+    <div class="content-container">
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Worker Details</h2>
+                <a href="changeme.html" class="btn btn-cancel">Back to List</a>
+            </div>
+
+            <div class="details-view">
+                <img src="~/assets/images/@Model.ImageUrl" alt="Worker Profile" class="details-image">
+
+                <!-- Info Fields -->
+                <div class="details-info">
+                    <div class="details-row">
+                        <div class="details-label">FullName</div>
+                        <div class="details-value">@Model.FullName</div>
+                    </div>
+
+                    <div class="details-row">
+                        <div class="details-label">Description</div>
+                        <div class="details-value">@Model.Description</div>
+                    </div>
+
+                    <div class="details-row">
+                        <div class="details-label">Profession</div>
+                        <div class="details-value">@Model.Profession</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

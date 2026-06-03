@@ -1,0 +1,74 @@
+﻿@model List<GetWorkerVM>
+<!-- Main Content Area -->
+    <main>
+        <header>
+            <div class="header-title">Resource Management</div>
+            <div class="header-user">Admin User</div>
+        </header>
+
+        <div class="content-container">
+            <!-- Table Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">ChangeMe table</h2>
+                    <!-- ASP.NET Core Link:
+                         <a asp-controller="ChangeMe" asp-action="Create" class="btn btn-success">Create</a>
+                    -->
+                    <a asp-action="create" class="btn btn-success" id="btn-create-new">
+                        Create
+                    </a>
+                </div>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Profession</th>
+                                <th>Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                        @foreach (GetWorkerVM getWorkerVM in Model)
+                        {
+                            <!-- Start of row layout -->
+                            <tr>
+                                <td>
+                                    <!-- EF Core Data Binding (Image Column):
+                                         <img src="~/uploads/images/" alt="Preview" class="img-preview">
+                                    -->
+                                    <img src="~/assets/images/@getWorkerVM.ImageUrl" alt="Preview" class="img-preview">
+
+                                </td>
+                                <td>@getWorkerVM.FullName</td>
+                                <td>@getWorkerVM.Description</td>
+                                <td>@getWorkerVM.Profession</td>
+
+                                <td>
+                                    <!-- EF Core Settings Buttons with Route Parameter ID:
+
+                                         UPDATE (Yellow Link):
+                                         
+
+                                         DETAILS (Sky Blue Link):
+                                         
+
+                                         DELETE (Red Link):
+                                         <a asp-controller="ChangeMe" asp-action="Delete" asp-route-id="item.Id" class="btn btn-sm btn-danger">Delete</a>
+                                    -->
+                                    <a asp-action="Update" asp-route-id="@getWorkerVM.Id" class="btn btn-sm btn-warning">Update</a>
+                                    <a asp-action="Detail" asp-route-id="@getWorkerVM.Id" class="btn btn-sm btn-info">Details</a>
+                                    <a asp-action="Delete" asp-route-id="@getWorkerVM.Id" class="btn btn-sm btn-danger">Delete</a>
+                                </td>
+                            </tr>
+                        }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>

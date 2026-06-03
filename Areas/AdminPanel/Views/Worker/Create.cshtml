@@ -1,0 +1,42 @@
+﻿@model CreateWorkerVM
+<main>
+    <header>
+        <div class="header-title">Resource Management</div>
+        <div class="header-user">Admin User</div>
+    </header>
+
+    <div class="content-container">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Create new Worker</h2>
+            </div>
+            <form method="post" enctype="multipart/form-data" id="create-form">
+                <div class="form-group">
+                    <label for="input-image">Upload Image</label>
+                    <input asp-for="Photo" id="input-image" class="form-control" accept="image/*">
+                    <span asp-validation-for="Photo" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label for="input-name">Name</label>
+                    <input asp-for="FullName" type="text" id="input-name" class="form-control" placeholder="Enter name...">
+                    <span asp-validation-for="FullName" class="text-danger" style="color:red;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="input-desc">Description</label>
+                    <textarea asp-for="Description" id="input-desc" class="form-control" placeholder="Enter description..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger" style="color:red;"></span>
+                </div>
+                <div class="form-group">
+                    <label for="input-profession">Profession</label>
+                    <input asp-for="Profession" type="text" id="input-profession" class="form-control" placeholder="Enter profession...">
+                    <span asp-validation-for="Profession" class="text-danger" style="color:red;"></span>
+                </div>
+
+                <div class="form-group" style="margin-top: 32px; display: flex; gap: 12px;">
+                    <button class="btn btn-success" type="submit">Create</button>
+                    <a asp-action="index" class="btn btn-cancel" id="btn-create-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>

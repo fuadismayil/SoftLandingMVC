@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdminPanel Dashboard</title>
+    <!-- Core Styling -->
+    <link rel="stylesheet" href="~/admin/css/style.css">
+</head>
+<body>
+    <aside>
+        <div class="sidebar-brand">
+            <span>Core</span>Admin
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item">
+                <a asp-controller="dashboard" asp-action="index" class="sidebar-link" id="nav-dashboard">
+                    Dashboard
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a asp-controller="worker" asp-action="index" class="sidebar-link" id="nav-changeme">
+                    Workers Table
+                </a>
+            </li>
+        </ul>
+    </aside>
+    @RenderBody()
+
+    <!-- Scripts -->
+    <script src="~/admin/js/main.js"></script>
+</body>
+</html>
